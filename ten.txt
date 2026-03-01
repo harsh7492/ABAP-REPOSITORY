@@ -1,0 +1,82 @@
+CLASS zcl_collect_operation DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+
+    INTERFACES if_oo_adt_classrun .
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS zcl_collect_operation IMPLEMENTATION.
+
+
+  METHOD if_oo_adt_classrun~main.
+  
+  "Collect Operation
+    Types:BEGIN OF lit_student,
+          id type n length 5,
+          name type string,
+          marks type i,
+          END OF liT_STUDENT.
+
+  DATA: lt_result tyPE StANDARD TABLE OF lit_student,
+        lw_result tYPE lit_student.
+
+        Types:BEGIN OF lit_temp,
+          id type n length 5,
+          name type string,
+          marks type i,
+          END OF liT_temp.
+
+  DATA: lt_temp tyPE sorted TABLE OF lit_temp with uniQUE key id name,
+        lw_temp tYPE lit_temp.
+
+    lw_result-id = `1` .
+    lw_result-name = `Harsh`.
+    lw_result-marks = 50.
+    append lw_result to lt_result.
+    clear lw_result.
+
+    lw_result-id = `1`.
+    lw_result-name = `Harsh`.
+    lw_result-marks = 60.
+    append lw_result to lt_result.
+    clear lw_result.
+
+    lw_result-id = `2`.
+    lw_result-name = `Rahul`.
+    lw_result-marks = 69.
+    append lw_result to lt_result.
+
+    lw_result-id = `2`.
+    lw_result-name = `Rahul`.
+    lw_result-marks = 90.
+    append lw_result to lt_result.
+
+*    loop at lt_result into lw_result.
+*      out->write( |{ lw_result-id }:{  lw_result-name }:{  lw_result-marks }| ).
+*    EnDLOOP.
+
+    loop at lt_result into lw_result.
+      collect lw_result into lt_temp.
+    EnDLOOP.
+   loop at lt_temp into lw_temp.
+      out->write( |{ lw_temp-id }:{ lw_temp-name }:{  lw_temp-marks }| ).
+    EnDLOOP.
+
+    Read Table lt_result into lw_result with key name = `Harsh` Binary Search.
+
+if sy-subrc = 0.
+  out->write('Success').
+  out->write( |{ lw_temp-id }:{ lw_temp-name }:{  lw_temp-marks }| ).
+else.
+    out->write('UNSuccessfull').
+endIF.
+
+  ENDMETHOD.
+ENDCLASS.

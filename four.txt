@@ -1,0 +1,33 @@
+CLASS zcl_loop DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+
+    INTERFACES if_oo_adt_classrun .
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS zcl_loop IMPLEMENTATION.
+
+
+  METHOD if_oo_adt_classrun~main.
+  DATA(Iter) = 0.
+  Do 5 times.
+   out->write( |Iteration { Iter }| ).
+   Iter = Iter + 1.
+  endDO.
+
+   "Do 6 times.
+    "if SY-TABIX > 3.
+     "exit.
+    "endif.
+    "out->write( |Iteration { SY-TABIX }| ).
+   "endDO.
+
+  ENDMETHOD.
+ENDCLASS.

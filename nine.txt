@@ -1,0 +1,99 @@
+CLASS zcl_prac_internal_table_op DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+
+    INTERFACES if_oo_adt_classrun .
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS zcl_prac_internal_table_op IMPLEMENTATION.
+
+
+  METHOD if_oo_adt_classrun~main.
+    TYPES: BEGIN OF lt_prac,
+         Id TYPE i,
+         Name Type string,
+    END OF lt_PRAC.
+
+    DATA: lit_prac TYPE STANDARD TABLE OF lt_prac,
+          lwa_prac TYPE lt_prac.
+
+    lwa_prac-id = 1.
+    lwa_prac-name = `Harsh Kumar Rai`.
+    APPEND lwa_prac TO lit_prac.
+    CLEAR lwa_prac .
+
+    lwa_prac-id = 2.
+    lwa_prac-name = `Rahul Kumar Rai`.
+    APPEND lwa_prac TO lit_prac.
+    CLEAR lwa_prac .
+
+    lwa_prac-id = 3.
+    lwa_prac-name = `Prakhar Singh`.
+    APPEND lwa_prac TO lit_prac.
+    CLEAR lwa_prac .
+
+    lwa_prac-id = 4.
+    lwa_prac-name = `Dhanish Kumar Maurya`.
+    APPEND lwa_prac TO lit_prac.
+    CLEAR lwa_prac .
+
+    lwa_prac-id = 5.
+    lwa_prac-name = `Abhishek Ananand`.
+    APPEND lwa_prac TO lit_prac.
+    CLEAR lwa_prac .
+*    LOOP AT lit_prac INTO lwa_prac.
+*     out->write( |\n{ lwa_prac-id }:{ lwa_prac-name }| ).
+*    ENDLOOP.
+
+    "Delete operation
+    "DELETE lit_Prac where id = 5.
+    "DELETE lit_Prac INDEX 4.
+
+    "Modify Operation
+*    LOOP AT lit_prac INTO lwa_prac.
+*      if lwa_prac-id = 5.
+*         lwa_prac-name = `Sunny Singh`.
+*         MODIFY lit_prac FROM lwa_prac TRANSPORTING name.
+*      ENDIF.
+*    ENDLOOP.
+*Read Operation
+*    READ TABLE lit_prac INTO lwa_prac WITH KEY id = 2.
+*    if sy-subrc = 0.
+*     out->write( `Successfull` ).
+*     out->write( |{ lwa_prac-id }:{ lwa_prac-name }| ).
+*    ELSE.
+*     out->write( `Un-Successfull` ).
+*    ENDIF.
+*
+*    READ TABLE lit_prac INTO lwa_prac INDEX 6.
+*    if sy-subrc = 0.
+*     out->write( `Successfull` ).
+*     out->write( |{ lwa_prac-id }:{ lwa_prac-name }| ).
+*    ELSE.
+*     out->write( `Un-Successfull` ).
+*    ENDIF.
+*Calculate number of Record in DB
+*DATA lt_lines TYPE i.
+*lt_lines = LINES( lit_prac ).
+*out->write( |Number of Records In Internal Table ={ lt_lines }| ).
+"sort operaion
+ LOOP AT lit_prac INTO lwa_prac.
+     out->write( |\n{ lwa_prac-id }:{ lwa_prac-name }| ).
+    ENDLOOP.
+
+SORT lit_prac by name id DESCENDING.
+*SORT lit_prac by id DESCENDING.
+
+    LOOP AT lit_prac INTO lwa_prac.
+     out->write( |\n{ lwa_prac-id }:{ lwa_prac-name }| ).
+    ENDLOOP.
+
+  ENDMETHOD.
+ENDCLASS.

@@ -1,0 +1,4 @@
+@EndUserText.label: 'STUDENT  SERVICE'
+define service ZSD_STUDENT_SD {
+  expose ZI_STUDENT_CDS;
+}

@@ -1,0 +1,13 @@
+@EndUserText.label : 'Creating Database Table'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zstudent_dbms {
+
+  key studentid     : abap.int4 not null;
+  studentname       : abap.char(30);
+  studentdepartment : abap.char(20);
+  studentmobileno   : abap.char(10);
+
+}

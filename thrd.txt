@@ -1,0 +1,68 @@
+CLASS zcl_if_else_control_structure DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+
+    INTERFACES if_oo_adt_classrun .
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS zcl_if_else_control_structure IMPLEMENTATION.
+
+
+  METHOD if_oo_adt_classrun~main.
+  DATA(lv_num1) = 5.
+  DATA(lv_num2) = 0.
+  if lv_num1 MOD 2 = 0 and lv_num1 > 0.
+    out->write( |Positive Even Number={ lv_num1 }| ).
+  elseIF lv_num1 MOD 2 <> 0 and lv_num1 > 0..
+       out->write( |Positive ODD Number={ lv_num1 }| ).
+  elseIF lv_num1 < 0.
+       out->write( |Negative Number={ lv_num1 }| ).
+  else.
+     out->write( |Number is zero={ lv_num1 }| ).
+  EndIF.
+  DATA(result) = cond string( when lv_num1 > 4 then 'Num Greater than 5' else 'Less' ).
+  out->write( result ).
+  CASE:lv_num1.
+   When 1.
+    out->write( 'One' ).
+   When 2.
+    out->write( 'Two' ).
+   When 3.
+    out->write( 'Three' ).
+   When 4.
+    out->write( 'Four' ).
+   When 5.
+    out->write( 'Five' ).
+   When others.
+    out->write( 'Others' ).
+  EndCASE.
+  DATA(sw) = SWITCH string(
+  lv_num1
+  WHEN 5 THEN `Pass`
+  ELSE `Fail`
+).
+out->write( sw ).
+"CATCH cx_sy_zerodivide INTO DATA(lx_zero). store exception object
+TRY.
+
+  DATA(lv_result) = lv_num1 / lv_num2.
+
+CATCH cx_sy_zerodivide.
+  out->write( 'Divide by zero' ).
+
+CATCH cx_sy_arithmetic_error.
+  out->write( 'Math error' ).
+
+CATCH cx_root.
+  out->write( 'Unknown error' ).
+
+ENDTRY.
+  ENDMETHOD.
+ENDCLASS.

@@ -1,0 +1,52 @@
+CLASS zlearn DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+
+    INTERFACES if_oo_adt_classrun .
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS ZLEARN IMPLEMENTATION.
+
+
+  METHOD if_oo_adt_classrun~main.
+  "out->write( 'Harsh' ).
+DATA lv_sum TYPE i VALUE 30.
+out->write( |Sum Of Two No:{ lv_sum }| ).
+DATA(lv_Text) = 'Rahul'.
+out->write( |Name = { lv_Text }| ).
+DATA(check) = 40.
+DATA(Condition) = COND string( When check > 40 THEN 'Pass' ELSE 'Fail' ).
+out->write( |Pass={ Condition }| ).
+DATA:lv_one TYPE i,lv_two type string,lv_three type string value `Hello World`.
+lv_one = -3.
+lv_two = `Harsh`.
+DATA(New_Line) = cl_abap_char_utilities=>newline.
+out->write( |first variable={ lv_one } { new_line } second variable={ lv_two } { new_line } third variable ={ lv_three }| ).
+data dt type d value '20020426'.
+data d type d.
+d = '20240423'.
+out->write( | { new_line }Date1={ dt DATE = USER } { new_line }Date2={ d DATE = ISO }| ).
+data ch type c length 3.
+ch = '123'.
+out->write( |Char={ ch }| ).
+data numeric type n length 5.
+numeric = '12345'.
+out->write( |Numeric Type={ numeric }| ).
+data decimal type p length 4 decimals 2.
+decimal = '1234.45'.
+out->write( |Decimal={ decimal }| ).
+types str type string.
+data var1 type str value `Bye Bye`.
+out->write( |string={ var1 }| ).
+
+
+
+  ENDMETHOD.
+ENDCLASS.

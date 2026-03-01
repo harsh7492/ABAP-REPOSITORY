@@ -1,0 +1,12 @@
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'STUDENT CDS'
+@Metadata.ignorePropagatedAnnotations: true
+@Metadata.allowExtensions: true
+define root view entity ZI_STUDENT_CDS as select from zstudent_dbms
+{
+    key studentid as Studentid,
+    studentname as Studentname,
+    studentdepartment as Studentdepartment,
+    studentmobileno as Studentmobileno
+    //_association_name // Make association public
+}

@@ -1,0 +1,46 @@
+CLASS zcl_function DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+
+    INTERFACES if_oo_adt_classrun .
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+   METHODS: Calculate
+     IMPORTING out TYPE REF TO if_oo_adt_classrun_out
+     RETURNING VALUE(res) TYPE string.
+ENDCLASS.
+
+
+
+CLASS zcl_function IMPLEMENTATION.
+
+
+  METHOD if_oo_adt_classrun~main.
+  Data(result) = me->calculate( out ).
+  out->write( |Divide={ result }| ).
+  DATA:str1 type string value `Chal`,str2 type string value `Bhag yaha se`.
+  DATA(Com) = str1 && | | && str2.
+  out->write( |Combined String={ Com }| ).
+
+  ENDMETHOD.
+  METHOD Calculate.
+    DATA(var1) = 10.
+    DATA(var2) = '3.5'.
+    DATA(var3) = 0.
+    DATA(var5) = 5.
+
+    if var3 <> 0.
+     res = var1 / var3.
+
+    else.
+    res = `Divide by zero`.
+    endIF.
+    out->write( |Sum={ var1 + var5 } Sub={ var1 - var5 }  MUL={ var1 * var5 } | ).
+  ENDMETHOD.
+
+
+
+ENDCLASS.

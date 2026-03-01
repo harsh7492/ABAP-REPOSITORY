@@ -1,0 +1,63 @@
+CLASS zcl_internal_table DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+
+    INTERFACES if_oo_adt_classrun .
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS zcl_internal_table IMPLEMENTATION.
+
+
+  METHOD if_oo_adt_classrun~main.
+  DATA : lt_table TYPE TABLE OF string with empty KEY,
+         lt_Work TYPE string.
+AppEND `Harsh` to lt_table.
+AppEND `Rahul` to lt_table.
+Loop AT lt_table into lt_work.
+  out->write( |Student{ sy-tabix }:{ lt_work }| ).
+
+
+EndLOOP.
+TYPES ty_table TYPE TABLE OF i.
+DATA numbers TYPE ty_table.
+APPEND 1234 TO numbers.
+APPEND 456 TO numbers.
+"CLEAR numbers.
+"numbers = numbers[ 2 ].
+LOOP AT numbers INTO DATA(num).
+  out->write( num ).
+ENDLOOP.
+Types: BEGIN OF lit_table,
+ name Type string,
+ marks type i,
+End Of lit_table.
+
+DATA: lt_students TYPE STANDARD TABLE OF lit_table,
+      ls_student TYPE lit_table.
+
+ls_student-name = 'Alice'.
+ls_student-marks = 85.
+APPEND ls_student TO lt_students.
+
+
+    ls_student-name = 'Bob'.
+    ls_student-marks = 73.
+    APPEND ls_student TO lt_students.
+
+   ls_student-name = 'Charlie'.
+    ls_student-marks = 90.
+    APPEND ls_student TO lt_students.
+
+
+LOOP AT lt_students INTO ls_student.
+  out->write( |{ ls_student-name } { ls_student-marks }| ).
+ENDLOOP.
+  ENDMETHOD.
+ENDCLASS.

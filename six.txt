@@ -1,0 +1,40 @@
+CLASS zcl_rectangle_pattern DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+
+    INTERFACES if_oo_adt_classrun .
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS zcl_rectangle_pattern IMPLEMENTATION.
+
+
+  METHOD if_oo_adt_classrun~main.
+
+  DATA(INDEX) = 1.
+
+  DO 2 TIMES.
+   if INDEX = 1.
+    out->write( |{ `******` }| ).
+   ELSEIF INDEX = 2.
+    out->write('******').
+   ENDIF.
+   Do 1 TIMES.
+    if INDEX = 1.
+     out->write('*').
+    ELSEIF INDEX = 2.
+     out->write('*').
+    ENDIF.
+
+   ENDDO.
+   INDEX = Index + 1.
+  ENDDO.
+
+  ENDMETHOD.
+ENDCLASS.

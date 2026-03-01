@@ -1,0 +1,14 @@
+managed implementation in class zbp_i_student_cds unique;
+strict ( 2 );
+
+define behavior for ZI_STUDENT_CDS //alias <alias_name>
+persistent table zstudent_dbms
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  //field ( readonly ) Studentid;
+}
